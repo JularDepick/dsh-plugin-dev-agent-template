@@ -2,11 +2,11 @@
 
 # dsh-TITLE
 
-[![Version](https://img.shields.io/badge/Version-0.2.1-green)](https://github.com/<username>/dsh-TITLE/tree/v0.2.1)
+[![Version](https://img.shields.io/badge/Version-0.3.0-green)](https://github.com/<username>/dsh-TITLE/tree/v0.3.0)
 [![Copyright](https://img.shields.io/badge/Copyright-<username>-0066AA)](./COPYRIGHT)
 [![License](https://img.shields.io/badge/License-<license>-yellow)](./LICENSE)
 
-[English]
+**[English]**
 | [简体中文](./README_zh-CN.md)
 
 </div>
