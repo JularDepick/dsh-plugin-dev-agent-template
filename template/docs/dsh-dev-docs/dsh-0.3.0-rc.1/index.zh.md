@@ -1,10 +1,10 @@
-# dsh 插件开发文档(v0.2.1-rc.1)
+# dsh 插件开发文档(v0.3.0-rc.1)
 
 > 面向 Agent 的利用指南与速查:请查看 `index.agent.md`。
 
 [dsh](https://github.com/deepseek-ai/deepseek-harness) 官方插件开发文档的**中文版**合集索引。
 
-本目录存放 DeepSeek-Harness 官方仓库 `docs/user/develop/` 在版本 **0.2.1-rc.1**(npm 发布包版本号,对应官方仓库标签 `dsh-v0.2.1-rc.1`)的中文版(`.zh.md`)文档(英文原版见各 `.md`)。目录内 30 个文件已与该标签逐字节核对一致,作为本项目开发 dsh 插件时的参考指引。该文档集同样适用于 dsh 0.2.1-rc.2 至 dsh 0.2.1-rc.5:这五个版本之间 `docs/user/develop/` 无变更,故 0.2.1 系列共用本目录;dsh 0.2.2-alpha.2 起的文档见 `docs/dsh-dev-docs/dsh-0.2.2-rc.1/`。
+本目录存放 DeepSeek-Harness 官方仓库 `docs/user/develop/` 在版本 **0.3.0-rc.1**(npm 发布包版本号,对应官方仓库标签 `dsh-v0.3.0-rc.1`)的中文版(`.zh.md`)文档(英文原版见各 `.md`)。目录内 30 个上游文件已与该标签逐字节核对一致,作为本项目开发 dsh 插件时的参考指引。与 `docs/dsh-dev-docs/dsh-0.2.2-rc.2/` 快照相比有两篇正文更新:`practice/dynamic-cordis` 的 Plugin Manager 模式说明(新增 PTC 模式,只读运行时检查改由标准模式与创造模式提供)与 `practice/llm-adapter` 的 Agent 启动方式(agent-loop 不再从配置启动 Agent,改由应用插件调用 `ctx.agents.create`);对应 `.i18n.yaml` 哈希记录随之更新,其余上游文件逐字节一致。
 
 | 分块 | 作用 |
 |:---:|:---|
@@ -14,7 +14,7 @@
 
 > 说明:本目录仅收录 `docs/user/develop/` 下的文档。原文档中指向仓其他路径的链接(如 `README.zh.md`、`cordis-tutorial/`、`subsystems/`、`capability-seams.md`、`cookbook/`、`apps/cli/`、`packages/` 等)不在本次下载范围内,如需参考请前往[官方仓库](https://github.com/deepseek-ai/deepseek-harness)查看原路径。
 >
-> 各篇同目录的 `.i18n.yaml` 是上游仓库的双语一致性记录(按标题分节记录中英两版的哈希),随文档原样收录,与本项目自身的翻译机制(`docs/tech-spec/translation-ini.md`)无关。
+> 各篇同目录的 `.i18n.yaml` 是上游仓库的双语一致性记录(按标题分节记录中英两版的哈希),随文档原样收录,与本项目自身的翻译机制(`docs/tech-spec/i18n.ini.md`)无关。
 
 ## 基础(basic)
 
@@ -44,8 +44,8 @@
 | 文档 | 主题 | 前置依赖 |
 |:---:|:---|:---:|
 | [index.zh.md](practice/index.zh.md) | 能力的三种角色设计:Service Definition / Service Provider / Consumer 三角色拆分与组合,以 Bash 为例详解教程;设计要点(不预防性拆分、显式优于隐式) | 基础、framework/service |
-| [llm-adapter.zh.md](practice/llm-adapter.zh.md) | LLM 适配器:接入新的模型提供方,继承 `LlmAdapter` 实现 `stream()`,StreamChunk 协议、GenerateOptions、`resolveModel`/`listModels`、错误处理;官方 DeepSeek 参考适配器使用 Messages API | practice/index |
-| [dynamic-cordis.zh.md](practice/dynamic-cordis.zh.md) | 按提示词配置持久化插件:创造模式提供 Plugin Manager 与只读运行时检查,插件配置属于当前 profile、进程重启后保留;示例为接入 Streamable HTTP MCP 服务器(纯配置组合包 patch 插入 `@deepseek-ai/dsh-mcp-client`,经 `plugin_manager install_bundle` 安装,需核对 `application: applied` 与 `restart-required` 状态语义) | practice/index |
+| [llm-adapter.zh.md](practice/llm-adapter.zh.md) | LLM 适配器:接入新的模型提供方,继承 `LlmAdapter` 实现 `stream()`,StreamChunk 协议、GenerateOptions、`resolveModel`/`listModels`、错误处理(`LlmError.fromFailure` 承载自定义 code);Agent 由应用插件经 `ctx.agents.create` 创建;官方 DeepSeek 参考适配器使用 Messages API | practice/index |
+| [dynamic-cordis.zh.md](practice/dynamic-cordis.zh.md) | 按提示词配置持久化插件:标准模式、PTC 模式和创造模式提供 Plugin Manager,标准模式和创造模式还提供只读运行时检查,插件配置属于当前 profile、进程重启后保留;示例为接入 Streamable HTTP MCP 服务器(纯配置组合包 patch 插入 `@deepseek-ai/dsh-mcp-client`,经 `plugin_manager install_bundle` 安装,需核对 `application: applied` 与 `restart-required` 状态语义) | practice/index |
 
 ## 建议阅读顺序
 
@@ -58,7 +58,7 @@ flowchart LR
     D --> E[framework/index 插件生命周期]
     E --> F[framework/service 服务与依赖]
     E --> G[framework/events 事件系统]
-    F --> H[practice/index 能力三角色]
+    F --> H[practice/index 能力的三种角色]
     G --> H
     H --> I[practice/llm-adapter LLM 适配器]
     H --> J[practice/dynamic-cordis 持久化插件配置]

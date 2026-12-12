@@ -4,7 +4,7 @@
 
 [dsh](https://github.com/deepseek-ai/deepseek-harness) 官方插件开发文档的**中文版**合集索引。
 
-本目录存放 DeepSeek-Harness 官方仓库 `docs/user/develop/` 在版本 **0.2.2-rc.1**(npm 发布包版本号,对应官方仓库标签 `dsh-v0.2.2-rc.1`)的中文版(`.zh.md`)文档(英文原版见各 `.md`)。目录内 30 个文件已与该标签逐字节核对一致,作为本项目开发 dsh 插件时的参考指引。该文档集同样适用于 dsh 0.2.2-alpha.2 至 dsh 0.2.2-rc.1:这些版本之间 `docs/user/develop/` 无变更,故 0.2.2 系列共用本目录。与 `docs/dsh-dev-docs/dsh-0.2.1-rc.1/` 快照相比仅两处正文文字更新(`practice/dynamic-cordis` 的 Plugin Manager 模式说明、`framework/events` 的 Cordis 事件示例;对应 `.i18n.yaml` 哈希记录随之更新),其余上游文件逐字节一致。
+本目录存放 DeepSeek-Harness 官方仓库 `docs/user/develop/` 在版本 **0.2.2-rc.1**(npm 发布包版本号,对应官方仓库标签 `dsh-v0.2.2-rc.1`)的中文版(`.zh.md`)文档(英文原版见各 `.md`)。目录内 30 个文件已与该标签逐字节核对一致,作为本项目开发 dsh 插件时的参考指引。该文档集同样适用于 dsh 0.2.2-alpha.2 至 dsh 0.2.2-rc.1:这些版本之间 `docs/user/develop/` 无变更,故 0.2.2 系列共用本目录。与更早的 0.2.1-rc.1 快照(该版本未随本模板收录)相比,仅两处正文文字更新(`practice/dynamic-cordis` 的 Plugin Manager 模式说明、`framework/events` 的 Cordis 事件示例;对应 `.i18n.yaml` 哈希记录随之更新),其余上游文件逐字节一致。
 
 | 分块 | 作用 |
 |:---:|:---|
@@ -14,7 +14,7 @@
 
 > 说明:本目录仅收录 `docs/user/develop/` 下的文档。原文档中指向仓其他路径的链接(如 `README.zh.md`、`cordis-tutorial/`、`subsystems/`、`capability-seams.md`、`cookbook/`、`apps/cli/`、`packages/` 等)不在本次下载范围内,如需参考请前往[官方仓库](https://github.com/deepseek-ai/deepseek-harness)查看原路径。
 >
-> 各篇同目录的 `.i18n.yaml` 是上游仓库的双语一致性记录(按标题分节记录中英两版的哈希),随文档原样收录,与本项目自身的翻译机制(`docs/tech-spec/translation-ini.md`)无关。
+> 各篇同目录的 `.i18n.yaml` 是上游仓库的双语一致性记录(按标题分节记录中英两版的哈希),随文档原样收录,与本项目自身的翻译机制(`docs/tech-spec/i18n.ini.md`)无关。
 
 ## 基础(basic)
 
@@ -58,7 +58,7 @@ flowchart LR
     D --> E[framework/index 插件生命周期]
     E --> F[framework/service 服务与依赖]
     E --> G[framework/events 事件系统]
-    F --> H[practice/index 能力三角色]
+    F --> H[practice/index 能力的三种角色]
     G --> H
     H --> I[practice/llm-adapter LLM 适配器]
     H --> J[practice/dynamic-cordis 持久化插件配置]
