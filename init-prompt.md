@@ -11,15 +11,15 @@
 ## 二、模板定位与预设
 
 - `template/` 下已提供(初始化时释放到仓库根目录):
-  - dsh 官方插件开发文档收录:`template/docs/dsh-dev-docs/<版本>/` 下按 dsh 版本存放多份快照(`dsh-0.2.2-rc.1/`、`dsh-0.2.2-rc.2/` 与 `dsh-0.3.0-rc.1/`,相邻版本之间仅实战篇 `llm-adapter` 与 `dynamic-cordis` 有更新;总览见 `template/docs/dsh-dev-docs/README.md`,先读与目标 dsh 版本对应目录的 `index.agent.md` 速查表,再按需精读基础篇、框架篇与实战篇;收录流程见 `template/docs/repo-spec/dev-docs-collection-spec.md`)
+  - dsh 官方插件开发文档收录:`template/docs/dsh-dev-docs/<版本>/` 下按 dsh 版本存放多份快照(`dsh-0.2.2-rc.1/`、`dsh-0.2.2-rc.2/`、`dsh-0.3.0-rc.1/` 与 `dsh-0.4.0-rc.1/`;总览见 `template/docs/dsh-dev-docs/README.md`,先读与目标 dsh 版本对应目录的 `index.agent.md` 速查表,再按需精读基础篇、框架篇与实战篇;收录流程见 `template/docs/repo-spec/dev-docs-collection-spec.md`)
   - 仓库级规范 `template/docs/repo-spec/tag-release-spec.md`(版本号、Tag、Release 命名)
   - 技术规格 `template/docs/tech-spec/i18n.ini.md`(翻译文件规范)与翻译文件预设 `template/src/i18n/`(仅含 `xx-YY.ini` 与基准模板,不含加载器源码)
   - README 预设:`template/README_zh-CN.md`、`template/README_en-US.md`(中英双语模板,含占位内容与语言互链;初始化时按项目实际替换并按核心语言更名,见"三")
   - `AGENTS.md` 空白模板与 `version.index.md` 版本索引模板:`template/AGENTS.md`、`template/version.index.md`(初始化时直接使用并改造)
-- `AGENTS.md` 空白模板已收录于 `template/AGENTS.md`(已下载的最新空白模板,避免初始化时网络下载失败;守则区为硬约束,项目绑定区随新项目状态懒维护)。
-- 模板未提供且需在初始化阶段补齐:插件入口、配置、全局常量、翻译加载器、打包配置、`.gitignore` 等(README、AGENTS.md、version.index.md 已由 template/ 预设提供),见下文初始化流程。
-- 维护约定:`template/` 下内容保持预设状态,`template/AGENTS.md` 收录空白模板(不写入任何项目绑定内容);新项目初始化时直接使用它生成自身 `AGENTS.md`;项目信息写入 `AGENTS.project.md`,`AGENTS.md` 只保留守则与模板定义。
-- `AGENTS.md` 空白模板直接使用 `template/AGENTS.md`:模板仓库已收录,初始化时随 `template/` 释放到根目录,无需网络下载(下载易遇网络问题)。如需获取更新版本,按 `AGENTS.md` 守则区"更新模板版本"流程执行(用户明确要求时),更新后把空白模板同步回模板仓库 `template/AGENTS.md`。模板版本以模板守则区标注为准;模板仓库不向 `template/AGENTS.md` 写入任何项目绑定内容。
+- `AGENTS.md` 空白模板已收录于 `template/AGENTS.md`(已下载的最新空白模板,避免初始化时网络下载失败;守则区为硬约束;第二部为项目信息模板,启用项目文档时全部迁入 `AGENTS.project.md`)。
+- 模板未提供且需在初始化阶段补齐:插件入口、配置、全局常量、翻译加载器、打包配置、`.gitignore` 等(README、AGENTS.md、version.index.md 已由 template/ 预设提供;`AGENTS.project.md` 于启用项目文档时生成),见下文初始化流程。
+- 维护约定:`template/` 下内容保持预设状态,`template/AGENTS.md` 收录空白模板(不写入任何项目实际信息);新项目初始化时直接使用它生成自身 `AGENTS.md`,并按其第二部指引启用项目文档:`AGENTS.project.md` 承载项目信息,`AGENTS.md` 第二部迁移后只保留标题与迁移目标导读。
+- `AGENTS.md` 空白模板直接使用 `template/AGENTS.md`:模板仓库已收录,初始化时随 `template/` 释放到根目录,无需网络下载(下载易遇网络问题)。如需获取更新版本,按 `AGENTS.md` 守则区"更新模板版本"流程执行(用户明确要求时),更新后把空白模板同步回模板仓库 `template/AGENTS.md`。模板版本以模板守则区标注为准;模板仓库不向 `template/AGENTS.md` 写入任何项目实际信息。
 - 本文件(`init-prompt.md`)是一次性的:仅用于第一次初始化会话;初始化完成后须从新项目清除,本仓库随即从模板变为适应具体项目的插件仓库,应提醒用户重命名工作目录并新开会话(见"三"步骤 9)。模板仓库(克隆源)自身的后续维护会话,以本文件为维护约定参考,不执行初始化流程。
 
 ## 三、初始化流程(就地改造,一次性)
@@ -32,34 +32,35 @@
 4. 初始化 git 状态:在根目录 `git init` 重新建立版本控制;询问用户是否已有在线仓库地址(如有则记录远程地址,后续 push 时配置 remote origin;没有则告知用户可后续创建,不擅自配置);初始提交时机与内容按用户意愿决定(见"九、守则要点提醒":git 写入需当次授权)。
 5. 确认 `AGENTS.md` 空白模板:`template/AGENTS.md` 已在步骤 3 释放到根目录(模板仓库已收录,无需网络下载);如需更新模板版本,按 `AGENTS.md` 守则区模板更新流程执行(用户明确要求时)。
 6. 与用户确认新项目核心信息与关键技术决策,并搭建项目骨架:
-   - 核心信息:插件目标(要做什么)、包名与简称(插件名称规范:`dsh-<核心名称>`,如 dsh-github,官方只要求 `dsh-` 前缀而不要求 `-plugin` 后缀,与用户确认核心名称)、目标 dsh 版本(决定 Release 命名,见 repo-spec;默认支持范围为 dsh 0.2.1-rc.1 至 dsh 0.3.0-rc.1)、项目文档语言核心(询问用户,默认 `README.md` 为中文,英文作为额外文档)。
+   - 核心信息:插件目标(要做什么)、包名与简称(插件名称规范:`dsh-<核心名称>`,如 dsh-github,官方只要求 `dsh-` 前缀而不要求 `-plugin` 后缀,与用户确认核心名称)、目标 dsh 版本(决定 Release 命名,见 repo-spec;默认支持范围以 repo-spec 的 `engines.dsh` 分段表达式为准(dsh 0.2.1-rc.1 至 dsh 0.4.0-rc.1))、项目文档语言核心(询问用户,默认 `README.md` 为中文,英文作为额外文档)。
    - 关键技术决策:交付形式(纯源码骨架 vs 可打包 bundle)、包管理器与构建工具(dsh 生态默认 pnpm + tsdown)、本次是否安装校验所需依赖与运行校验。未经授权不装依赖、不构建、不测试。
    - 搭建 `src/` 骨架(翻译预设已随释放就位,其余源码按本步骤生成):
      - 入口 `src/index.ts`:导出 `name`、`inject`、`apply(ctx, config)`,装配各模块。
      - 配置 `src/config.ts`:`Config` 接口 + Schemastery `Schema`,默认值写入 schema。
-     - 常量 `src/constants.ts`:全局常量与设计细节(默认语言、回退语言、翻译文件目录等)隔离存放;设计细节同时登记到 `AGENTS.md` 设计细节段。
+     - 常量 `src/constants.ts`:全局常量与设计细节(默认语言、回退语言、翻译文件目录等)隔离存放;设计细节同时登记到 `AGENTS.project.md` 设计细节段。
      - 翻译模块(`src/i18n/` 现仅含 `xx-YY.ini` 与基准模板,加载器需生成):
        - 生成 `src/i18n/index.ts`:按 locale 加载对应 `xx-YY.ini`、解析 `[i18n]` 节键值、未命中回退默认语言(`zh-CN`)、提供语言切换入口;涉及的常量(回退语言、翻译目录)引用 `src/constants.ts`。
-       - 键值与加载行为遵循 `docs/tech-spec/i18n.ini.md`;文件缺失时回退空表,由主逻辑兜底。
+       - 键值与加载行为遵循 `docs/tech-spec/i18n.ini.md`;目标语言文件缺失时按回退链使用默认语言,默认语言文件也缺失时返回空表,由主逻辑兜底。
+       - 初始化翻译元信息:把 `src/i18n/` 下三份 `xx-YY.ini`(含 `.example_zh-CN.ini`)的 `[meta]` 中 `for` 改写为项目初始版本号(默认 `v0.1.0`),`endtime` 改写为初始化时间;`lang` 与文件名保持一致。
      - 按新项目机制规划业务模块目录(如认证/凭证/工具等,以项目机制为准),模块内拆分类型定义与实现,占位方法以抛错或空值标明"尚未实现"。
    - 补齐打包配置:根目录 `package.json`(声明 `type: module`(ESM)、`dsh.bundle`、`engines.dsh`(按 repo-spec 的默认支持范围,分段书写,每段不跨修订版本号)、`main/types`、`files`)、`cordis.patch.yml`(patch 层插入插件行)、`tsconfig.json`、`tsdown.config.ts`。
-   - 初始化项目文档体系:按 `AGENTS.md` 第二部的启用规则,把项目信息写入新建的 `AGENTS.project.md`(概述/技术栈/目录结构/设计细节/版本号索引),并在 `AGENTS.md` 第二部登记指向它的相对链接;完善 `version.index.md`(模板已随释放就位:记录项目当前版本号,并列出版本号迭代需同步更新的文件清单,含文件路径与行号;初始版本号默认 `v0.1.0`,用户另有指定时从其指定,建立后向用户报告并确认,再登记进 `AGENTS.project.md` 版本号索引段);**默认建立 `.gitignore`**(内容以守则忽略规则为底:`AGENTS.md`、`version.index.md`、`temp/`、`tmp/`、`.agent/`、`.agents/`、`build/`、`dist/`、`release/`、`releases/`、`v*-*.md`,再追加库包惯例:`node_modules/`、`.pnpm-store/`、`*.tgz`、产物目录等;不做 IDE 类多余预留;用户拒绝建立时记录该风险并提示自查不通过);按需增补 `docs/tech-spec/` 的机制规格文档;`LICENSE` 按用户意愿重建或延后。
-   - 改造 README 预设:预设只含标题、三个徽章与语言互链,替换其中的 `dsh-TITLE`、`<username>`、`<license>` 与徽章版本号等占位,并按用户项目实际补全简介、特性、快速开始、许可证等正文;项目未创建 `LICENSE` 与 `COPYRIGHT` 时同步去掉对应徽章,避免死链;按用户指定核心语言(默认中文)将对应语言版本更名为 `README.md`,另一语言版本保留 `README_<语言>.md` 命名;语言互链同步更新为更名后的文件名;README 命名与改造结果登记到 AGENTS.md 目录结构与 version.index.md 同步清单。询问用户是否乐意支持模板推广:若支持,在 README「相关链接」中新增条目「本仓库使用的插件模板: https://github.com/JularDepick/dsh-plugin-dev-agent-template」;不支持则不添加。
+   - 初始化项目文档体系(启用项目文档):按 `AGENTS.md` 第二部的指引,把第二部内容全部迁移进新建的 `AGENTS.project.md`;迁移完成后 `AGENTS.md` 第二部只保留标题与指向 `AGENTS.project.md` 的迁移目标导读。在 `AGENTS.project.md` 中维护各章节启用状态,并把问答确认的项目信息写入启用章节(概述/技术栈/目录结构/设计细节/版本号索引等);完善根目录 `version.index.md`(模板已随释放就位:记录项目当前版本号,并列出版本号迭代需同步更新的文件清单,含文件路径与行号,其中包括三份 i18n ini 的 `[meta]` `for` 行与 `AGENTS.project.md` 版本号索引段;初始版本号默认 `v0.1.0`,用户另有指定时从其指定,建立后向用户报告并确认,再登记进 `AGENTS.project.md` 版本号索引段);**默认建立 `.gitignore`**(内容以守则忽略规则为底,`/AGENTS*.md` 默认整体忽略 `AGENTS.md`、`AGENTS.project.md` 等 AGENTS 系列文档,并忽略 `version.index.md`、`temp/`、`tmp/`、`.agent/`、`.agents/`、`build/`、`dist/`、`release/`、`releases/`、`v*-*.md`,再追加库包惯例:`node_modules/`、`.pnpm-store/`、`*.tgz`、产物目录等;不做 IDE 类多余预留;用户拒绝建立时记录该风险并提示自查不通过);按需增补 `docs/tech-spec/` 的机制规格文档;`LICENSE` 按用户意愿重建或延后。
+   - 改造 README 预设:预设只含标题、三个徽章与语言互链,替换其中的 `dsh-TITLE`、`<username>`、`<license>` 与徽章版本号等占位,并按用户项目实际补全简介、特性、快速开始、许可证等正文;项目未创建 `LICENSE` 与 `COPYRIGHT` 时同步去掉对应徽章,避免死链;按用户指定核心语言(默认中文)将对应语言版本更名为 `README.md`,另一语言版本保留 `README_<语言>.md` 命名;语言互链同步更新为更名后的文件名;README 命名与改造结果登记到 `AGENTS.project.md` 目录结构与 `version.index.md` 同步清单。询问用户是否乐意支持模板推广:若支持,在 README「相关链接」中新增条目「本仓库使用的插件模板: https://github.com/JularDepick/dsh-plugin-dev-agent-template」;不支持则不添加。
    - 改造 `AGENTS.md` 空白模板:
      - 替换作者信息:模板守则区「十一、作者信息」段中的"项目作者 [JularDepick](https://github.com/JularDepick)"替换为用户的实际 GitHub 身份;按该章指引提醒用户确认,并将"项目作者已确认"标记为"是";
-     - 写入项目信息:把概述/技术栈/架构/目录结构/工作流程/开发时配置文件/设计细节/版本号索引/快捷命令等按问答结论写入 `AGENTS.project.md`(落点见"五、初始化收尾"迁移映射);`AGENTS.md` 第二部保留模板定义并登记指向 `AGENTS.project.md` 的相对链接;
+     - 启用项目文档:把 `AGENTS.md` 第二部内容全部迁移进新建的 `AGENTS.project.md`,再维护各章节启用状态;把概述/技术栈/架构/目录结构/工作流程/开发时配置文件/设计细节/版本号索引/快捷命令等按问答结论写入 `AGENTS.project.md`(落点见"五、初始化收尾"迁移映射);迁移完成后 `AGENTS.md` 第二部只保留标题与指向 `AGENTS.project.md` 的迁移目标导读;
      - 守则区为硬约束:不修改守则内容与模板版本号,除非用户明确要求维护守则;作者信息段(「十一、作者信息」)按章内指引经用户确认后修改。
-   - 核对 dsh 插件开发者文档是否过时:将已收录的各版本目录(`docs/dsh-dev-docs/<版本>/`)与官方仓库 `docs/user/develop` 的最新文档/发布版本对照(优先核对与目标 dsh 版本对应的目录),提醒用户确认或由 Agent 自行确认;目标版本未收录或已收录版本落后时,按 `docs/repo-spec/dev-docs-collection-spec.md` 的收录流程新增 `docs/dsh-dev-docs/<新版本>/`,并同步 `docs/repo-spec/tag-release-spec.md` 的支持范围与 `docs/dsh-dev-docs/README.md` 总览。
+   - 核对 dsh 插件开发者文档是否过时:将已收录的各版本目录(`docs/dsh-dev-docs/<版本>/`)与官方仓库 `docs/user/develop` 的最新文档/发布版本对照(优先核对与目标 dsh 版本对应的目录),提醒用户确认或由 Agent 自行确认;目标版本未收录或已收录版本落后时,按 `docs/repo-spec/dev-docs-collection-spec.md` 的收录流程新增 `docs/dsh-dev-docs/<新版本>/`,并按该规范同步全部记录快照清单的位置。
    - 最小验证:仅做**语法校验**与**模板可用性核对**——语法校验(如 TypeScript 类型/编译检查)、可用性核对(入口 `index.ts`、配置、常量、翻译加载器、打包配置等文件齐全且结构符合约定);**不搭载 dsh 运行时测试**(不安装/启动 dsh、不实际加载插件运行);校验所需工具缺失时经用户授权再安装。**初始化阶段到此为止,不进入功能实现**:业务模块等手段保持占位「尚未实现」,功能开发留待后续会话按用户指示进行(见步骤 9)。
 7. 根据向用户的询问和回复,维护 `AGENTS.project.md` 绑定具体实践场景:随问答结论逐步填充,直到仅凭 `AGENTS.md` 与 `AGENTS.project.md` 即可延续开发(见"五、初始化收尾")。
 8. 清除 `init-prompt.md`:初始化完成且自查通过后,删除本文件。
-9. 收尾提醒:工作流程结束,①提醒用户将工作目录名称更改为实际插件仓库名称(`dsh-<核心名称>`),重新指定工作区为更改后的工作目录,然后新开会话(新会话查看 `AGENTS.md` 即可延续开发);②提醒用户项目当前缺少 `COPYRIGHT` 与 `LICENSE` 文件(只提醒,不自动创建,按用户意愿后续补齐;未补齐前确认 README 已去掉对应徽章);③**本流程到此结束:不要继续实现插件功能**(业务模块等手段保持占位「尚未实现」),功能开发由用户新开会话后按 `AGENTS.md` 指示进行。
+9. 收尾提醒:工作流程结束,①提醒用户将工作目录名称更改为实际插件仓库名称(`dsh-<核心名称>`),重新指定工作区为更改后的工作目录,然后新开会话(新会话查看 `AGENTS.md` 与 `AGENTS.project.md` 即可延续开发);②提醒用户项目当前缺少 `COPYRIGHT` 与 `LICENSE` 文件(只提醒,不自动创建,按用户意愿后续补齐;未补齐前确认 README 已去掉对应徽章);③**本流程到此结束:不要继续实现插件功能**(业务模块等手段保持占位「尚未实现」),功能开发由用户新开会话后按 `AGENTS.md` 指示进行。
 
 ## 四、项目启动流程(后续会话接手已初始化的项目)
 
 初始化完成、init-prompt.md 已清除后,后续新会话按此流程启动(本流程内容已在迁移时并入 `AGENTS.project.md`):
 
-1. 完整阅读根目录 `AGENTS.md`(守则区为硬约束)与 `AGENTS.project.md`(项目绑定信息,随项目状态懒维护)。
+1. 完整阅读根目录 `AGENTS.md`(守则区为硬约束)与 `AGENTS.project.md`(项目信息文档,按其启用章节随项目状态懒维护)。
 2. 读 `version.index.md` 与 git log,确认当前真实版本号,向用户汇报确认;版本格式遵循项目内 repo 规范(通常位于 `docs/repo-spec/tag-release-spec.md`)。
 3. 读核心 README(中文版)与项目内技术文档(如 `docs/tech-spec/`),掌握既定机制设计;机制细节遵循对应 specs,不重复抄录。
 4. 读与目标 dsh 版本对应的项目内开发文档(通常位于 `docs/dsh-dev-docs/<版本>/`,多版本并存时按目标版本选择):先读 `index.agent.md` 速查表,涉及框架机制时精读基础篇与框架篇;未收录时回官方仓库 `docs/user/develop` 查阅。
@@ -77,26 +78,26 @@
 | 实际 src/ 结构与根目录文件 | 目录结构 |
 | 打包相关配置文件 | 开发时配置文件 |
 | 语言/翻译约定、全局常量索引 | 设计细节 |
-| 项目文档语言核心(默认 `README.md` 为中文,英文作为额外文档) | 项目绑定区(概述或设计细节) |
+| 项目文档语言核心(默认 `README.md` 为中文,英文作为额外文档) | 启用章节(概述或设计细节) |
 | 当前版本与 version.index.md 同步清单 | 版本号索引 |
 | install/build/pack/冒烟命令 | 快捷命令 |
-| 插件开发经验与构建测试经验(本文六、七部分) | 浓缩并入项目绑定区(可新增"开发经验"小节,保留全部关键要点) |
-| 项目启动流程(本文四部分) | 并入项目绑定区(如"项目启动"小节) |
-| 维护规则:按需检查 dsh 插件开发者文档是否过时,过时则按 `docs/repo-spec/dev-docs-collection-spec.md` 的收录流程更新到 `docs/dsh-dev-docs/<新版本>/` | 项目绑定区(设计细节或维护规则相关段落) |
+| 插件开发经验与构建测试经验(本文六、七部分) | 浓缩并入启用章节(可新增"开发经验"小节,保留全部关键要点) |
+| 项目启动流程(本文四部分) | 并入启用章节(如"项目启动"小节) |
+| 维护规则:按需检查 dsh 插件开发者文档是否过时,过时则按 `docs/repo-spec/dev-docs-collection-spec.md` 的收录流程更新到 `docs/dsh-dev-docs/<新版本>/` | 启用章节(设计细节或维护规则相关段落) |
 | template/ 预设文件的使用说明(README 各语言版本、AGENTS.md、version.index.md、docs/ 文档体系、src/i18n/ 翻译预设) | 目录结构、开发时配置文件、设计细节(可变更区域,非守则区域) |
 
 迁移执行时:
 
-- 全量加载 AGENTS.md 后改写;允许转述、浓缩、适当取舍(如模板使用说明、初始化一次性细节),但不得丢失可复用经验与项目决策记录。
+- 全量加载 `AGENTS.md` 第二部并迁入 `AGENTS.project.md`;允许转述、浓缩、适当取舍(如模板使用说明、初始化一次性细节),但不得丢失可复用经验与项目决策记录。
 - 关键要点必须保留:插件本质(name/apply/inject)、配置 schema、工具注册、生命周期与服务依赖、事件模式、LLM 适配器(StreamChunk 协议)、bundle 打包与层规则、版本对齐、缓存重定向、产物后缀、file:// import、冒烟测试套路,以及本项目实际选型与路径。
 - 维护规则持久化:把"按需检查 dsh 插件开发者文档是否过时,过时则按 `docs/repo-spec/dev-docs-collection-spec.md` 的收录流程更新到 `docs/dsh-dev-docs/<新版本>/`"这一维护规则写入 `AGENTS.project.md`(如设计细节或维护规则相关段落),使其成为持久化规则,后续会话只读 `AGENTS.md` 与 `AGENTS.project.md` 即可遵循。
 - version.index.md 说明注入:把 version.index.md 的定位与维护方式写入 `AGENTS.project.md` 版本号索引段——记录项目当前版本号,并列出版本号迭代需同步更新的文件清单(文件路径与行号);读取时先查看 git 历史、配置文件、关键文档,向用户汇报确认真实版本号,需要时更新;版本号迭代时按清单同步更新所列文件中的版本号,允许继续新增清单项;版本号格式遵循 `docs/repo-spec/tag-release-spec.md`。使后续会话只读 `AGENTS.md` 与 `AGENTS.project.md` 即可知晓 version.index.md 的用途与维护规则。
 - 文档语言核心决策持久化:把"项目文档语言核心"询问的结论(默认 `README.md` 为中文,英文作为额外文档)写入 `AGENTS.project.md`(如概述或设计细节段落),后续会话据此维护文档语言布局。
 - 插件命名规范持久化:把 `dsh-<核心名称>` 命名规范(含确认后的核心名称,以及官方只要求 `dsh-` 前缀、不要求 `-plugin` 后缀的结论)写入 `AGENTS.project.md`(如概述或设计细节段落),后续会话据此命名与新增模块。
-- 项目信息核对:初始化收尾时确认守则区模板作者已替换为用户实际身份、`AGENTS.project.md` 已按迁移映射填充完整、`AGENTS.md` 第二部已登记其相对链接;模板版本号保留。
-- template/ 预设文件使用注入:初始化收尾时,把释放后的各预设文件的用途与使用方式写入 `AGENTS.project.md`(可变更区域,非守则区域):根目录文件与结构(README 各语言版本及其命名、AGENTS.md、version.index.md、.gitignore 等)登记到目录结构段;打包与配置文件(package.json、cordis.patch.yml、tsconfig、tsdown.config)登记到开发时配置文件段;文档体系(`docs/dsh-dev-docs/<版本>/` 先读 `index.agent.md`、`docs/repo-spec/`、`docs/tech-spec/`)与翻译预设(`src/i18n/`)的使用方式登记到设计细节或对应段落。守则区不注入任何项目内容。
-- 迁移完成后自查:仅凭 `AGENTS.md` 与 `AGENTS.project.md` 能否复现本文件的指导作用(含项目启动流程与全部经验);能则**必须清除新项目中的 init-prompt.md 本身**(即"三"步骤 8),并同步更新 AGENTS.md 目录结构(如已添加该行则移除)。
-- 本迁移流程只在新项目执行,模板仓库(克隆源)本体不适用:模板仓库不向 `template/AGENTS.md` 写入项目绑定内容,`template/` 内容保持预设,init-prompt.md 保留作为维护约定。
+- 项目信息核对:初始化收尾时确认守则区模板作者已替换为用户实际身份、`AGENTS.md` 第二部已全部迁移进 `AGENTS.project.md`(仅保留第二部标题与迁移目标导读)、`AGENTS.project.md` 已按迁移映射填充完整并按启用章节维护状态;模板版本号保留。
+- template/ 预设文件使用注入:初始化收尾时,把释放后的各预设文件的用途与使用方式写入 `AGENTS.project.md`(可变更区域,非守则区域):根目录文件与结构(README 各语言版本及其命名、AGENTS.md、AGENTS.project.md、version.index.md、.gitignore 等)登记到目录结构段;打包与配置文件(package.json、cordis.patch.yml、tsconfig、tsdown.config)登记到开发时配置文件段;文档体系(`docs/dsh-dev-docs/<版本>/` 先读 `index.agent.md`、`docs/repo-spec/`、`docs/tech-spec/`)与翻译预设(`src/i18n/`)的使用方式登记到设计细节或对应段落。守则区不注入任何项目内容。
+- 迁移完成后自查:仅凭 `AGENTS.md` 与 `AGENTS.project.md` 能否复现本文件的指导作用(含项目启动流程与全部经验);能则**必须清除新项目中的 init-prompt.md 本身**(即"三"步骤 8),并同步更新 `AGENTS.project.md` 目录结构(如已添加该行则移除)。
+- 本迁移流程只在新项目执行,模板仓库(克隆源)本体不适用:模板仓库不向 `template/AGENTS.md` 写入项目实际信息,`template/` 内容保持预设,init-prompt.md 保留作为维护约定。
 - 版本计划、版本文档等后续产物按守则写入对应文档,不再依赖 init-prompt.md。
 
 ## 六、dsh 插件开发经验速查

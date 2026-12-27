@@ -1,5 +1,18 @@
 # Agent Runtime
+/AGENTS*.md
+/version.index.md
 .agent/
 .agents/
+
+# temporary
 temp/
 tmp/
+
+# build & release
+build/
+dist/
+release/
+releases/
+
+# docs for some versions
+v*-*.md

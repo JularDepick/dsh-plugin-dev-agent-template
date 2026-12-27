@@ -2,7 +2,7 @@
 
 # dsh-plugin-dev-agent-template
 
-[![Version](https://img.shields.io/badge/Version-0.3.0-green)](https://github.com/JularDepick/dsh-plugin-dev-agent-template/tree/v0.3.0)
+[![Version](https://img.shields.io/badge/Version-0.3.1-green)](https://github.com/JularDepick/dsh-plugin-dev-agent-template/tree/v0.3.1)
 [![Copyright](https://img.shields.io/badge/Copyright-JularDepick-0066AA)](./COPYRIGHT)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](./LICENSE)
 
@@ -20,11 +20,11 @@ Just clone this repository and let an Agent do the initialization and developmen
 
 ## What this template does for you
 
-This repository is a general-purpose dsh plugin development template: it ships the specs, i18n presets, README templates and a blank AGENTS.md, plus an initialization prompt.
+This repository is a general-purpose dsh plugin development template: it ships the specs, i18n presets, README templates and a blank AGENTS.md (with a project-information template inside), plus an initialization prompt.
 
-You only need to talk to an Agent and confirm requirements and key decisions (plugin goal, naming, target dsh version, documentation language, etc.); the Agent transforms the repository in place into your plugin project skeleton — source, config and documentation in one go. Later, every new session reads AGENTS.md and picks up development right away.
+You only need to talk to an Agent and confirm requirements and key decisions (plugin goal, naming, target dsh version, documentation language, etc.); the Agent transforms the repository in place into your plugin project skeleton — source, config and documentation in one go. Later, every new session reads AGENTS.md and AGENTS.project.md and picks up development right away.
 
-Presets include developer-doc snapshots for dsh 0.2.2-rc.1, dsh 0.2.2-rc.2 and dsh 0.3.0-rc.1; plugin versions default to supporting dsh 0.2.1-rc.1 through 0.3.0-rc.1 (upstream docs changed only slightly from 0.2.1-rc.1 to 0.2.2-rc.1, and the later revisions touched just the practice pages; the 0.2.1-rc.1 snapshot is not bundled, consult the official repository for it).
+Presets include developer-doc snapshots for dsh 0.2.2-rc.1, dsh 0.2.2-rc.2, dsh 0.3.0-rc.1 and dsh 0.4.0-rc.1; plugin versions default to supporting dsh 0.2.1-rc.1 through 0.4.0-rc.1 (the authoritative range is the segmented `engines.dsh` expression in `template/docs/repo-spec/tag-release-spec.md`; upstream docs changed slightly from 0.2.1-rc.1 to 0.2.2-rc.1, the next two snapshots touched just the practice pages, and 0.3.0-rc.1 through 0.4.0-rc.1 changed only the example event name in `framework/events`; the 0.2.1-rc.1 snapshot is not bundled, consult the official repository for it).
 
 ## Why do you need it?
 

@@ -2,7 +2,7 @@
 
 # dsh-plugin-dev-agent-template
 
-[![Version](https://img.shields.io/badge/Version-0.3.0-green)](https://github.com/JularDepick/dsh-plugin-dev-agent-template/tree/v0.3.0)
+[![Version](https://img.shields.io/badge/Version-0.3.1-green)](https://github.com/JularDepick/dsh-plugin-dev-agent-template/tree/v0.3.1)
 [![Copyright](https://img.shields.io/badge/Copyright-JularDepick-0066AA)](./COPYRIGHT)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](./LICENSE)
 
@@ -20,11 +20,11 @@
 
 ## 这个模板能为你做什么?
 
-本仓库是一个通用 dsh 插件开发模板:预置了开发所需的规范文档、翻译(i18n)预设、README 模板与 AGENTS.md 空白模板,并附带初始化提示词。
+本仓库是一个通用 dsh 插件开发模板:预置了开发所需的规范文档、翻译(i18n)预设、README 模板与 AGENTS.md 空白模板(内含项目信息模板),并附带初始化提示词。
 
-你只需要与 Agent 对话,确认需求与关键决策(插件目标、命名、目标 dsh 版本、文档语言等),Agent 就会把仓库就地改造为你的插件项目骨架——源码、配置、文档体系一次到位。之后每次新开会话,它读取 AGENTS.md 即可接手继续开发。
+你只需要与 Agent 对话,确认需求与关键决策(插件目标、命名、目标 dsh 版本、文档语言等),Agent 就会把仓库就地改造为你的插件项目骨架——源码、配置、文档体系一次到位。之后每次新开会话,它读取 AGENTS.md 与 AGENTS.project.md 即可接手继续开发。
 
-预置内容收录 dsh 0.2.2-rc.1、dsh 0.2.2-rc.2 与 dsh 0.3.0-rc.1 三个版本的官方开发者文档快照;插件版本默认支持 dsh 0.2.1-rc.1 至 dsh 0.3.0-rc.1(0.2.1-rc.1 至 0.2.2-rc.1 有少量正文更新,其后两次快照只涉及实战篇;0.2.1-rc.1 未随模板收录快照,查阅该版本原始文档需回官方仓库)。
+预置内容收录 dsh 0.2.2-rc.1、dsh 0.2.2-rc.2、dsh 0.3.0-rc.1 与 dsh 0.4.0-rc.1 四个版本的官方开发者文档快照;插件版本默认支持 dsh 0.2.1-rc.1 至 dsh 0.4.0-rc.1(准确范围以 `template/docs/repo-spec/tag-release-spec.md` 的 `engines.dsh` 分段表达式为准;0.2.1-rc.1 至 0.2.2-rc.1 有少量正文更新,其后两次快照只涉及实战篇,0.3.0-rc.1 至 0.4.0-rc.1 仅 `framework/events` 的示例事件名更新;0.2.1-rc.1 未随模板收录快照,查阅该版本原始文档需回官方仓库)。
 
 ## 为什么需要它?
 
